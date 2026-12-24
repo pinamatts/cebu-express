@@ -251,6 +251,31 @@ h1,h2,h3,p{margin:0}
 @media (max-width:1000px){.dir{grid-template-columns:repeat(2,1fr)}.dir>div{padding-bottom:8px}}
 @media (max-width:520px){.dir{grid-template-columns:1fr}}
 
+/* quote message: the page writes it, the visitor sends it */
+.ask{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--tile);color:var(--text);border-radius:18px;overflow:hidden}
+.ask-in{padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.ask-in .full{grid-column:1/-1}
+.ask select{width:100%;height:56px;padding:22px 36px 6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-size:17px;letter-spacing:inherit;appearance:none;-webkit-appearance:none;text-overflow:ellipsis}
+.ask .pickone::after{content:"";position:absolute;right:16px;top:25px;width:7px;height:7px;border:solid var(--text-2);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.ask select:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 3px color-mix(in srgb,var(--action) 25%,transparent)}
+.ask-out{padding:32px;background:var(--tile-alt);display:flex;flex-direction:column;align-items:flex-start}
+.ask-out h3{font-size:19px;font-weight:600}
+.ask-out blockquote{margin:12px 0 0;font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.ask-act{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:auto;padding-top:22px}
+.ask-act button.more{background:none;border:0;padding:10px 0;min-height:44px;color:var(--link);cursor:pointer}
+.ask-say{margin-top:10px;font-size:14px;color:var(--text-2);min-height:1.45em}
+.ask+.dir-h{margin-top:56px;font-size:21px;font-weight:600}
+.dir-h+.dir{margin-top:18px}
+@media (max-width:560px){.ask-in .wide-s{grid-column:1/-1}.ask-in .half-s{grid-column:auto}}
+@media (max-width:860px){.ask{grid-template-columns:minmax(0,1fr)}.ask-in,.ask-out{padding:24px 20px}}
+
+/* the four export steps read as one line of work */
+.step{position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;left:100%;top:43px;width:20px;height:2px;background:var(--link)}
+@media (max-width:860px){.step:nth-child(2)::after{display:none}}
+@media (max-width:520px){.step:not(:last-child)::after,.step:nth-child(2)::after{display:block;left:38px;top:100%;width:2px;height:20px}}
+@media (max-width:860px){.gnav .btn.small{display:inline-flex;margin-left:auto;min-height:36px;padding:0 14px;font-size:14px}.gnav .btn.small+.menu{margin-left:0}.gnav.open .btn.small{display:none}.gnav.open .menu{margin-left:auto}}
+
 /* footer */
 .foot{background:var(--bg-alt);font-size:12px;color:var(--text-2);padding:22px 0;letter-spacing:-.01em}
 .foot .intro{padding-bottom:16px;border-bottom:1px solid var(--line)}
@@ -300,7 +325,7 @@ h1,h2,h3,p{margin:0}
       <a href="#branches">Branches</a>
       <a href="#track">Track</a>
     </nav>
-    <a class="btn small" href="#contact">Message Us</a>
+    <a class="btn small" href="#contact">Get a quote</a>
     <button class="menu" aria-label="Menu" aria-expanded="false"><i class="ph ph-list"></i></button>
   </div>
 </header>
@@ -489,7 +514,7 @@ h1,h2,h3,p{margin:0}
   <article class="tile tile-orange rv">
     <h2 class="h3">Skincare pasabuy to the&nbsp;USA.</h2>
     <p class="lead">Missing your sunscreen and toner from home? Send us your list. We buy it here and ship it to your door.</p>
-    <div class="ctas"><a class="more" href="#contact">Send your list</a></div>
+    <div class="ctas"><a class="more" href="#contact" data-pasabuy>Send your list</a></div>
     <div class="media"><img src="img/parcels-ready.jpg" alt="FedEx paks and a taped box ready to ship" width="1170" height="952" loading="lazy" style="object-position:50% 62%"></div>
   </article>
 </section>
@@ -537,26 +562,26 @@ h1,h2,h3,p{margin:0}
         <h3>Mabolo</h3><span class="area">Cebu City</span>
         <span class="addr">Ground floor, Express Inn, M.J. Cuenco Ave., Mabolo.</span>
         <span class="hours" data-hours="mabolo">Mon-Fri 9 AM-6:30 PM</span>
-        <span class="links"><a href="tel:+639471757239">0947 175 7239</a><a href="tel:+63323268229">(032) 326 8229</a><a class="more" href="https://www.facebook.com/profile.php?id=100092504930610" target="_blank" rel="noopener">Facebook</a></span>
+        <span class="links"><a href="tel:+639471757239">0947 175 7239</a><a href="tel:+63323268229">(032) 326 8229</a><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=Express+Inn+M.J.+Cuenco+Avenue+Mabolo+Cebu+City" target="_blank" rel="noopener">Directions</a><a class="more" href="https://www.facebook.com/profile.php?id=100092504930610" target="_blank" rel="noopener">Facebook</a></span>
       </button>
       <button class="store store-new" role="listitem" aria-pressed="false" data-map="Atua Midtown, F. Manalo Street, Camputhaw, Cebu City">
         <span class="badge">New branch</span>
         <h3>Camputhaw</h3><span class="area">Cebu City</span>
         <span class="addr">Atua Midtown, F. Manalo St., Camputhaw.</span>
         <span class="hours">Call for opening hours</span>
-        <span class="links"><a href="tel:+639935987212">0993 598 7212</a><a href="mailto:cebuexpressatua@gmail.com">Email the branch</a><a class="more" href="https://www.facebook.com/profile.php?id=100064114743374" target="_blank" rel="noopener">Facebook</a></span>
+        <span class="links"><a href="tel:+639935987212">0993 598 7212</a><a href="mailto:cebuexpressatua@gmail.com">Email the branch</a><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=Atua+Midtown+F.+Manalo+Street+Cebu+City" target="_blank" rel="noopener">Directions</a><a class="more" href="https://www.facebook.com/profile.php?id=100064114743374" target="_blank" rel="noopener">Facebook</a></span>
       </button>
       <button class="store" role="listitem" aria-pressed="false" data-map="Paseo Ricardo, Tabunoc, Talisay City, Cebu">
         <h3>Talisay</h3><span class="area">Talisay City</span>
         <span class="addr">Paseo Ricardo Commercial Center, Tabunoc.</span>
         <span class="hours" data-hours="std">Mon-Sat 9 AM-6 PM</span>
-        <span class="links"><a href="tel:+639773370536">0977 337 0536</a><a class="more" href="https://www.facebook.com/cebuexpresstalisay" target="_blank" rel="noopener">Facebook</a></span>
+        <span class="links"><a href="tel:+639773370536">0977 337 0536</a><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=Paseo+Ricardo+Tabunoc+Talisay+City+Cebu" target="_blank" rel="noopener">Directions</a><a class="more" href="https://www.facebook.com/cebuexpresstalisay" target="_blank" rel="noopener">Facebook</a></span>
       </button>
       <button class="store" role="listitem" aria-pressed="false" data-map="BPI Orosia, North Road, Consolacion, Cebu">
         <h3>Consolacion</h3><span class="area">Consolacion</span>
         <span class="addr">Beside BPI Orosia, North Road. For North Cebu.</span>
         <span class="hours" data-hours="std">Mon-Sat 9 AM-6 PM</span>
-        <span class="links"><a href="tel:+639458823147">0945 882 3147</a><a class="more" href="https://www.facebook.com/fedexconsolacion" target="_blank" rel="noopener">Facebook</a></span>
+        <span class="links"><a href="tel:+639458823147">0945 882 3147</a><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=BPI+Orosia+North+Road+Consolacion+Cebu" target="_blank" rel="noopener">Directions</a><a class="more" href="https://www.facebook.com/fedexconsolacion" target="_blank" rel="noopener">Facebook</a></span>
       </button>
     </div>
     <div class="map rv">
@@ -655,7 +680,26 @@ h1,h2,h3,p{margin:0}
 <section class="contact-band" id="contact">
   <div class="wide">
     <h2 class="h2">Message the branch nearest you.</h2>
-    <p class="lead">Real people answer, usually fast. Send your destination, rough weight and what's inside, and we'll quote you.</p>
+    <p class="lead">Real people answer, usually fast. Pick what fits and the message writes itself.</p>
+    <form class="ask" id="ask" novalidate>
+      <div class="ask-in">
+        <div class="field pickone full"><label for="qTo">Where is it going?</label>
+          <select id="qTo"><option value="t-manila">Metro Manila</option><option value="t-ph">Elsewhere in the Philippines</option><option value="t-abroad">Abroad</option></select></div>
+        <div class="field full" id="qPlaceBox" hidden><label for="qPlace" id="qPlaceL">Which country?</label><input id="qPlace" autocomplete="off"></div>
+        <div class="field pickone wide-s"><label for="qWhat">What is inside?</label>
+          <select id="qWhat"><option>Documents</option><option selected>Clothes and personal items</option><option>Food</option><option>Products to sell</option><option>Furniture or a bulky item</option><option>Skincare pasabuy</option><option>Something else</option></select></div>
+        <div class="field"><label for="qKg">Rough weight, kg</label><input id="qKg" type="number" min="0" step="0.5" inputmode="decimal"></div>
+        <div class="field pickone full half-s"><label for="qBr">Nearest branch</label>
+          <select id="qBr"><option data-tel="+639953032415">Mandaue</option><option data-tel="+639471757239" data-fb="https://www.facebook.com/profile.php?id=100092504930610">Mabolo</option><option data-tel="+639935987212" data-fb="https://www.facebook.com/profile.php?id=100064114743374">Camputhaw</option><option data-tel="+639773370536" data-fb="https://www.facebook.com/cebuexpresstalisay">Talisay</option><option data-tel="+639458823147" data-fb="https://www.facebook.com/fedexconsolacion">Consolacion</option></select></div>
+      </div>
+      <div class="ask-out">
+        <h3>Your message</h3>
+        <blockquote id="qMsg"></blockquote>
+        <div class="ask-act"><a class="btn" id="qSms" href="#contact">Text Mandaue</a><button class="more" type="button" id="qFb">Copy and open Facebook</button></div>
+        <p class="ask-say" id="qSay" role="status">Nothing is sent until you press send on your phone.</p>
+      </div>
+    </form>
+    <h3 class="dir-h">Or call a branch</h3>
     <div class="dir">
       <div><h3>Mandaue</h3><p>M.L. Quezon Ave., Maguikay</p><a href="tel:+639953032415"><i class="ph ph-phone"></i>0995 303 2415</a></div>
       <div><h3>Mabolo</h3><p>Express Inn, M.J. Cuenco Ave.</p><a href="tel:+639471757239"><i class="ph ph-phone"></i>0947 175 7239</a><a href="https://www.facebook.com/profile.php?id=100092504930610" target="_blank" rel="noopener"><i class="ph ph-messenger-logo"></i>Facebook</a></div>
@@ -743,6 +787,42 @@ h1,h2,h3,p{margin:0}
       : 'Charged by weight. Your box size is already efficient.';
   };
   ids.forEach(i => i.addEventListener('input', calc)); calc();
+
+  // quote message: picks up what the visitor already chose higher on the page
+  const q = id => document.getElementById(id);
+  const to = q('qTo'), place = q('qPlace'), what = q('qWhat'), kg = q('qKg'), br = q('qBr'), sms = q('qSms'), fb = q('qFb'), say = q('qSay');
+  const calm = say.textContent;
+  const text = () => {
+    const p = place.value.trim();
+    const dest = to.value === 't-manila' ? 'Metro Manila' : p || (to.value === 't-abroad' ? 'abroad' : 'the province');
+    if (what.value === 'Skincare pasabuy') return 'Hi Cebu Express ' + br.value + '! I would like a skincare pasabuy sent to ' + (dest === 'USA' ? 'the USA' : dest) + '. Here is my list: ';
+    const w = parseFloat(kg.value) > 0 ? ', about ' + parseFloat(kg.value) + ' kg' : '';
+    const item = what.value === 'Something else' ? 'a package' : what.value === 'Furniture or a bulky item' ? 'a bulky item' : what.value.toLowerCase();
+    return 'Hi Cebu Express ' + br.value + '! How much to send ' + item + w + ' to ' + dest + '?';
+  };
+  const write = () => {
+    const far = to.value !== 't-manila', b = br.selectedOptions[0];
+    q('qPlaceBox').hidden = !far;
+    q('qPlaceL').textContent = to.value === 't-abroad' ? 'Which country?' : 'Which city or province?';
+    q('qMsg').textContent = text();
+    sms.textContent = 'Text ' + br.value;
+    sms.href = 'sms:' + b.dataset.tel + '?&body=' + encodeURIComponent(text());
+    fb.hidden = !b.dataset.fb; say.textContent = calm;
+  };
+  q('ask').addEventListener('input', write);
+  q('ask').addEventListener('submit', e => e.preventDefault());
+  sms.addEventListener('click', () => { say.textContent = 'Your text app opens with this message. Press send there.'; });
+  fb.addEventListener('click', async () => {
+    const url = br.selectedOptions[0].dataset.fb;
+    try { await navigator.clipboard.writeText(text()); say.textContent = 'Copied. On the ' + br.value + ' page, tap Message and paste.'; }
+    catch { say.textContent = 'On the ' + br.value + ' page, tap Message and type the text above.'; }
+    window.open(url, '_blank', 'noopener');
+  });
+  tabs.forEach(t => t.addEventListener('click', () => { to.value = t.id; place.value = ''; write(); }));
+  stores.forEach(s => s.addEventListener('click', () => { br.value = s.querySelector('h3').textContent; write(); }));
+  q('cK').addEventListener('input', () => { kg.value = q('cK').value; write(); });
+  document.querySelector('[data-pasabuy]').addEventListener('click', () => { to.value = 't-abroad'; place.value = 'USA'; what.value = 'Skincare pasabuy'; write(); });
+  write();
 })();
 </script>
 </body>
